@@ -127,15 +127,30 @@ nav,
   border-color: transparent;
 }
 .brand {
-  font-size: 26px;
-  letter-spacing: -1.5px;
-  font-weight: 750;
-  gap: 0.28em;
-  line-height: 1;
+  width: 180px;
+  max-width: 100%;
 }
+.brand picture,
 .brand img {
-  width: 2.1em;
+  display: block;
+  width: 100%;
   height: auto;
+}
+.bar .brand {
+  width: clamp(124px, 16vw, 174px);
+  margin-left: -10px;
+  transition: width 0.3s;
+}
+.solid .bar .brand {
+  width: 148px;
+}
+@media print {
+  header {
+    position: static;
+  }
+  .intro {
+    display: none !important;
+  }
 }
 nav {
   gap: clamp(18px, 2.5vw, 46px);
@@ -597,8 +612,7 @@ iframe {
     animation: curtain 1.65s forwards;
   }
   .intro .brand {
-    font-size: clamp(40px, 7vw, 110px);
-    letter-spacing: -0.06em;
+    width: min(76vw, 520px);
     animation: focus 1.6s both;
   }
   .intro:after {
@@ -721,8 +735,10 @@ iframe {
   .bar {
     height: 75px;
   }
-  .brand {
-    font-size: 21px;
+  .bar .brand,
+  .solid .bar .brand {
+    width: min(43vw, 152px);
+    margin-left: -7px;
   }
   .bar .btn {
     font-size: 12px;
@@ -847,8 +863,9 @@ iframe {
     gap: 6px;
     padding: 0 12px;
   }
-  .bar .brand {
-    font-size: 18px;
+  .bar .brand,
+  .solid .bar .brand {
+    width: 40vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {
