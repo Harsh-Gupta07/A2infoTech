@@ -96,3 +96,28 @@ rows.forEach((row, index) => {
     );
   };
 });
+
+document.querySelectorAll(".tile").forEach((tile) => {
+  tile.addEventListener("click", () => {
+    tile.setAttribute(
+      "aria-pressed",
+      String(tile.getAttribute("aria-pressed") !== "true"),
+    );
+  });
+  tile.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !motion.matches) return;
+    const bounds = tile.getBoundingClientRect();
+    tile.style.setProperty(
+      "--rx",
+      (0.5 - (event.clientY - bounds.top) / bounds.height) * 16 + "deg",
+    );
+    tile.style.setProperty(
+      "--ry",
+      ((event.clientX - bounds.left) / bounds.width - 0.5) * 16 + "deg",
+    );
+  });
+  tile.addEventListener("pointerleave", () => {
+    tile.style.removeProperty("--rx");
+    tile.style.removeProperty("--ry");
+  });
+});
