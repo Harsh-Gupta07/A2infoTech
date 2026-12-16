@@ -1,49 +1,214 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Portfolio | A2 Infotech Pvt Ltd</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Lobster+Two:ital,wght@1,700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=20260625-5" />
-    <script src="./js/main.js?v=20260625-5" defer></script>
-    <script src="./js/animation.js?v=20260625-5" defer></script>
+    <meta
+      name="description"
+      content="A2 Infotech Pvt Ltd, Bhopal. Custom software, mobile and web development, commerce, cloud infrastructure and automation."
+    />
+    <link rel="icon" href="media/mark.svg" />
+    <link
+      rel="preload"
+      href="media/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="js/main.js"></script>
   </head>
   <body>
-    <header class="home-nav-wrap" id="navbar">
-      <nav class="home-nav" aria-label="Primary navigation">
-        <a class="home-logo" href="index.html" aria-label="A2 Infotech home">
-          <img class="brand-logo" src="./a2-infoTech-assets/A2.png" alt="A2 Infotech" />
-        </a>
-        <button class="home-menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-        <ul class="home-nav-links" id="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a class="active" href="portfolio.html">Portfolio</a></li>
-          <li><a href="technologies.html">Technologies</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <a class="home-nav-cta" href="contact.html">Book a Review <span>-&gt;</span></a>
-      </nav>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html" aria-label="A2 Infotech home"
+          ><img src="media/mark.svg" alt="" />Infotech</a
+        >
+        <nav id="menu">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html" aria-current="page">Portfolio</a>
+          <a href="technologies.html">Technologies</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a class="btn outline" href="contact.html"
+          >Let’s talk
+          <svg
+            class="arrow"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+        ><button
+          aria-label="Toggle navigation"
+          aria-controls="menu"
+          aria-expanded="false"
+          class="toggle"
+        ></button>
+      </div>
     </header>
     <main>
-      <section class="page-hero"><div class="container"><p class="eyebrow reveal">Portfolio</p><h1 class="reveal">Digital products and platforms we can deliver.</h1><p class="lead reveal">These representative project types show our capabilities across commerce, business operations, mobile apps, cloud systems, and AI automation.</p></div></section>
-      <section class="section"><div class="container"><div class="grid-3">
-        <article class="card case reveal"><div class="case-media"><img src="./a2-infoTech-assets/mockup-commerce-dashboard.png" alt="Retail commerce dashboard preview" loading="lazy" /></div><div class="case-body"><div class="tag-row"><span class="tag">E-commerce</span><span class="tag">Payments</span></div><h3>Retail Commerce Platform</h3><p>Catalog, cart, secure checkout, inventory, order management, and admin reports.</p></div></article>
-        <article class="card case reveal"><div class="case-media"><img src="./a2-infoTech-assets/mockup-service-booking.png" alt="Service booking app and admin dashboard preview" loading="lazy" /></div><div class="case-body"><div class="tag-row"><span class="tag">Mobile App</span><span class="tag">Booking</span></div><h3>Service Booking App</h3><p>Customer booking flow, provider dashboard, notifications, payments, and status updates.</p></div></article>
-        <article class="card case reveal"><div class="case-media"><img src="./a2-infoTech-assets/mockup-erp-operations.png" alt="ERP operations dashboard preview" loading="lazy" /></div><div class="case-body"><div class="tag-row"><span class="tag">ERP</span><span class="tag">Cloud</span></div><h3>Operations ERP</h3><p>Sales, inventory, approvals, reports, document workflows, and staff access roles.</p></div></article>
-        <article class="card case reveal"><div class="case-media"><img src="./a2-infoTech-assets/mockup-automation-workflow.png" alt="AI automation workflow preview" loading="lazy" /></div><div class="case-body"><div class="tag-row"><span class="tag">AI</span><span class="tag">Automation</span></div><h3>Lead Automation System</h3><p>Lead capture, qualification, routing, CRM sync, auto replies, and performance tracking.</p></div></article>
-        <article class="card case reveal"><div class="case-media"><img src="./a2-infoTech-assets/mockup-cloud-dashboard.png" alt="Cloud migration and monitoring dashboard preview" loading="lazy" /></div><div class="case-body"><div class="tag-row"><span class="tag">DevOps</span><span class="tag">Cloud</span></div><h3>Cloud Migration</h3><p>Server migration, deployment pipelines, SSL, backup policy, monitoring, and scaling.</p></div></article>
-        <article class="card case reveal"><div class="case-media"><img src="./a2-infoTech-assets/mockup-product-suite.png" alt="Corporate website and product dashboard preview" loading="lazy" /></div><div class="case-body"><div class="tag-row"><span class="tag">Website</span><span class="tag">Brand</span></div><h3>Corporate Website</h3><p>Professional brand website with service pages, contact flow, SEO structure, and speed tuning.</p></div></article>
-      </div></div></section>
-      <section class="section cta-band"><div class="container cta-inner"><div><p class="eyebrow" style="color: var(--color-white)">Your project next</p><h2>Let us build your digital platform.</h2><p>Tell us what you want to launch or improve.</p></div><a class="btn btn-primary" href="contact.html">Discuss Project</a></div></section>
+      <section class="scene banner">
+        <img src="media/design.webp" loading="eager" alt="" />
+        <div class="wrap">
+          <div class="label">Portfolio</div>
+          <h1>Software in <em>practice.</em></h1>
+          <p>
+            Explore example projects across retail, healthcare and business
+            operations. Each illustrates a system we can build around your
+            workflow.
+          </p>
+        </div>
+      </section>
+      <section class="wrap pad">
+        <div class="gallery">
+          <article>
+            <div class="frame">
+              <img src="media/commerce.webp" loading="lazy" alt="" />
+            </div>
+            <small>Commerce</small>
+            <h3>Retail commerce platform</h3>
+            <p>
+              Connect the storefront, checkout and warehouse so stock levels
+              reflect each sale.
+            </p>
+          </article>
+          <article>
+            <div class="frame">
+              <img src="media/mobile.webp" loading="lazy" alt="" />
+            </div>
+            <small>Mobile</small>
+            <h3>Service booking app</h3>
+            <p>
+              Customers book and pay on their phone. Providers see their
+              schedules and confirm changes in one place.
+            </p>
+          </article>
+          <article>
+            <div class="frame">
+              <img src="media/studio.webp" loading="lazy" alt="" />
+            </div>
+            <small>Enterprise software</small>
+            <h3>Operations ERP</h3>
+            <p>
+              Give sales, finance and operations a shared record of inventory,
+              approvals and orders.
+            </p>
+          </article>
+          <article>
+            <div class="frame">
+              <img src="media/systems.webp" loading="lazy" alt="" />
+            </div>
+            <small>Automation</small>
+            <h3>Lead automation system</h3>
+            <p>
+              Capture new enquiries, assign the right owner and track follow-ups
+              in your CRM.
+            </p>
+          </article>
+          <article>
+            <div class="frame">
+              <img src="media/cloud.webp" loading="lazy" alt="" />
+            </div>
+            <small>Infrastructure</small>
+            <h3>Cloud migration</h3>
+            <p>
+              Move applications to a monitored cloud environment with secure
+              deployments and tested backups.
+            </p>
+          </article>
+          <article>
+            <div class="frame">
+              <img src="media/office.webp" loading="lazy" alt="" />
+            </div>
+            <small>Web</small>
+            <h3>Corporate website</h3>
+            <p>
+              Help potential customers find services, understand your work and
+              reach the right team.
+            </p>
+          </article>
+          <article>
+            <div class="frame">
+              <img src="media/team.webp" loading="lazy" alt="" />
+            </div>
+            <small>Healthcare</small>
+            <h3>Healthcare portal</h3>
+            <p>
+              Manage appointments, patient records and billing with role-based
+              access for clinic staff.
+            </p>
+          </article>
+          <article>
+            <div class="frame">
+              <img src="media/code.webp" loading="lazy" alt="" />
+            </div>
+            <small>Product engineering</small>
+            <h3>SaaS dashboard</h3>
+            <p>
+              Bring subscriptions, team permissions and usage reports into a
+              single workspace.
+            </p>
+          </article>
+        </div>
+      </section>
     </main>
-    <footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="./a2-infoTech-assets/A2.png" alt="A2 Infotech" /></a><p>A2 Infotech Pvt Ltd builds practical, secure, and scalable digital solutions.</p></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Cloud & AI</a></li></ul></div><div><h4>Contact</h4><ul><li>PB-5, Block C, Top Floor, Mansorovar Complex, Shivaji Nagar, Bhopal, Madhya Pradesh 462016</li><li><a href="mailto:hr@a2infotech.in">hr@a2infotech.in</a></li><li><a href="tel:+917554271659">+(91) 755 4271659</a>, <a href="tel:+917554273659">4273659</a></li></ul></div></div><div class="footer-bottom"><span>Â© 2026 A2 Infotech Pvt Ltd. All rights reserved.</span><span>Web, cloud, commerce, and automation delivery.</span></div></div></footer>
+    <footer class="dark">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Have a project <em>in mind?</em></h2>
+          <a class="btn" href="contact.html"
+            >Start a conversation
+            <svg
+              class="arrow"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <div class="bottom">
+          <div>
+            <a class="brand" href="index.html" aria-label="A2 Infotech home"
+              ><img src="media/mark.svg" alt="" />Infotech</a
+            >
+            <p>Software development<br />Bhopal, India</p>
+          </div>
+          <div>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html" aria-current="page">Portfolio</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div>
+            <address>
+              PB-5, Block C, Top Floor, Mansorovar Complex, Shivaji Nagar,
+              Bhopal, Madhya Pradesh 462016
+            </address>
+            <a href="mailto:hr@a2infotech.in">hr@a2infotech.in</a><br /><a
+              href="tel:+917554271659"
+              >+91 755 4271659</a
+            >, <a href="tel:+917554273659">4273659</a>
+          </div>
+        </div>
+        <div class="fine">
+          © 2026 A2 Infotech Pvt Ltd. All rights reserved.<a href="#"
+            >Back to top ↑</a
+          >
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
-

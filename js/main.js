@@ -1,90 +1,98 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const navbar = document.getElementById("navbar");
-  const menuToggle = document.getElementById("menu-toggle");
-  const navLinks = document.getElementById("nav-links");
-  const themeToggle = document.querySelector(".theme-pill");
-  const loader = document.getElementById("site-loader");
-
-  if (loader) {
-    const finishLoader = () => document.documentElement.classList.add("loader-complete");
-    window.addEventListener("load", () => window.setTimeout(finishLoader, 2300), { once: true });
-    window.setTimeout(finishLoader, 4200);
+const intro = document.querySelector(".intro");
+if (intro) {
+  try {
+    if (!sessionStorage.getItem("a2-intro") && !location.hash) {
+      intro.classList.add("play");
+      sessionStorage.setItem("a2-intro", "seen");
+    }
+  } catch {
+    /* Browsing with storage disabled */
   }
+  intro.addEventListener("animationend", (e) => {
+    if (e.animationName === "curtain") intro.remove();
+  });
+}
+const header = document.querySelector("header");
+const toggle = header.querySelector("button");
+function menu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+}
+toggle.onclick = (event) => {
+  const opening = toggle.getAttribute("aria-expanded") !== "true";
+  menu(opening);
+  if (opening && event.detail === 0) header.querySelector("nav a").focus();
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    menu(false);
+    toggle.focus();
+  }
+});
+document.addEventListener("click", (e) => {
+  if (!toggle.contains(e.target)) menu(false);
+});
+header.addEventListener("focusout", (e) => {
+  if (!header.contains(e.relatedTarget)) menu(false);
+});
 
-  const initialTheme = "light";
-  document.documentElement.dataset.theme = initialTheme;
-  localStorage.setItem("a2-theme", initialTheme);
-  themeToggle?.setAttribute("aria-pressed", String(initialTheme === "dark"));
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+const scenes = document.querySelectorAll(".scene,.hero");
+function scrollEffects() {
+  header.classList.toggle("solid", scrollY > 32);
+  scenes.forEach((scene) => {
+    const rect = scene.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > innerHeight) return;
+    const offset = Math.max(-1, Math.min(1, -rect.top / rect.height));
+    scene.style.setProperty(
+      "--drift",
+      (motion.matches ? offset * rect.height * 0.065 : 0) + "px",
+    );
+  });
+}
+scrollEffects();
+addEventListener("scroll", scrollEffects, { passive: true });
+motion.addEventListener("change", scrollEffects);
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) =>
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    }),
+  );
+  document
+    .querySelectorAll("article,.stats div,.scene h2,.cta,.rows")
+    .forEach((el) => {
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+}
 
-  const updateHeader = () => {
-    if (!navbar) return;
-    navbar.classList.toggle("is-scrolled", window.scrollY > 16);
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+document.querySelectorAll(".pager button").forEach((button, i) => {
+  button.onclick = () => {
+    current = (current + (i ? 1 : -1) + slides.length) % slides.length;
+    slides.forEach((slide, n) =>
+      slide.classList.toggle("active", current === n),
+    );
+    document.querySelector(".pager span").textContent = "0" + (current + 1);
+    document
+      .querySelector(".pager i")
+      .style.setProperty("--position", current * 100 + "%");
   };
-
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+});
+const rows = document.querySelectorAll("details");
+const pictures = document.querySelectorAll(".sticky img");
+rows.forEach((row, index) => {
+  row.ontoggle = () => {
+    if (!row.open) return;
+    rows.forEach((other) => {
+      if (row !== other) other.open = false;
     });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
-      });
-    });
-  }
-
-  themeToggle?.addEventListener("click", () => {
-    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem("a2-theme", nextTheme);
-    themeToggle.setAttribute("aria-pressed", String(nextTheme === "dark"));
-  });
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (event) => {
-      const targetId = anchor.getAttribute("href");
-      if (!targetId || targetId === "#") return;
-      const target = document.querySelector(targetId);
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-
-  document.querySelectorAll("[data-directions-link]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const destination = link.getAttribute("data-destination");
-      if (!destination || !navigator.geolocation) return;
-
-      event.preventDefault();
-      const originalText = link.textContent;
-      link.textContent = "Finding your location...";
-      link.classList.add("is-loading");
-
-      const openFallback = () => {
-        link.textContent = originalText;
-        link.classList.remove("is-loading");
-        window.open(link.href, "_blank", "noopener");
-      };
-
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const origin = `${position.coords.latitude},${position.coords.longitude}`;
-          const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
-          link.textContent = originalText;
-          link.classList.remove("is-loading");
-          window.open(mapsUrl, "_blank", "noopener");
-        },
-        openFallback,
-        { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
-      );
-    });
-  });
+    pictures.forEach((picture, i) =>
+      picture.classList.toggle("chosen", i === index),
+    );
+  };
 });

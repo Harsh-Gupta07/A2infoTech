@@ -1,65 +1,294 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Services | A2 Infotech Pvt Ltd</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Lobster+Two:ital,wght@1,700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=20260625-5" />
-    <script src="./js/main.js?v=20260625-5" defer></script>
-    <script src="./js/animation.js?v=20260625-5" defer></script>
+    <meta
+      name="description"
+      content="A2 Infotech Pvt Ltd, Bhopal. Custom software, mobile and web development, commerce, cloud infrastructure and automation."
+    />
+    <link rel="icon" href="media/mark.svg" />
+    <link
+      rel="preload"
+      href="media/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="js/main.js"></script>
   </head>
   <body>
-    <header class="home-nav-wrap" id="navbar">
-      <nav class="home-nav" aria-label="Primary navigation">
-        <a class="home-logo" href="index.html" aria-label="A2 Infotech home">
-          <img class="brand-logo" src="./a2-infoTech-assets/A2.png" alt="A2 Infotech" />
-        </a>
-        <button class="home-menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-        <ul class="home-nav-links" id="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a class="active" href="services.html">Services</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="technologies.html">Technologies</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <a class="home-nav-cta" href="contact.html">Book a Review <span>-&gt;</span></a>
-      </nav>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html" aria-label="A2 Infotech home"
+          ><img src="media/mark.svg" alt="" />Infotech</a
+        >
+        <nav id="menu">
+          <a href="index.html">Home</a>
+          <a href="services.html" aria-current="page">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="technologies.html">Technologies</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a class="btn outline" href="contact.html"
+          >Let’s talk
+          <svg
+            class="arrow"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+        ><button
+          aria-label="Toggle navigation"
+          aria-controls="menu"
+          aria-expanded="false"
+          class="toggle"
+        ></button>
+      </div>
     </header>
     <main>
-      <section class="page-hero"><div class="container"><p class="eyebrow reveal">Services</p><h1 class="reveal">Technology services for launch, scale, and support.</h1><p class="lead reveal">Choose one service or bring us a complete digital transformation requirement. We can handle planning, design, development, deployment, and maintenance.</p></div></section>
-      <section class="section service-showcase">
-        <div class="container">
-          <div class="section-head">
-            <div><p class="eyebrow reveal">What delivery looks like</p><h2 class="reveal">Real interfaces, workflows, and dashboards behind the services.</h2></div>
-            <p class="lead reveal">Each service connects to something practical: admin panels, customer journeys, cloud monitoring, automation workflows, or reporting screens your team can actually use.</p>
+      <section class="scene banner">
+        <img src="media/engineering.webp" loading="eager" alt="" />
+        <div class="wrap">
+          <div class="label">Services</div>
+          <h1>Built around <em>your business.</em></h1>
+          <p>
+            Work with us on a single release, bring a dedicated team into your
+            product or arrange ongoing monthly support.
+          </p>
+        </div>
+      </section>
+      <section class="wrap split pad" id="expertise">
+        <div class="sticky">
+          <div class="label">Our expertise</div>
+          <h2>What we <em>do.</em></h2>
+          <div class="frame">
+            <img src="media/pair.webp" loading="lazy" alt="" /><img
+              src="media/code.webp"
+              loading="lazy"
+              alt=""
+            /><img src="media/mobile.webp" loading="lazy" alt="" /><img
+              src="media/cloud.webp"
+              loading="lazy"
+              alt=""
+            /><img src="media/systems.webp" loading="lazy" alt="" /><img
+              src="media/commerce.webp"
+              loading="lazy"
+              alt=""
+            /><img src="media/studio.webp" loading="lazy" alt="" /><img
+              src="media/design.webp"
+              loading="lazy"
+              alt=""
+            /><img src="media/engineering.webp" loading="lazy" alt="" />
           </div>
-          <div class="image-story-grid">
-            <article class="image-story-card reveal"><img src="./a2-infoTech-assets/mockup-product-suite.png" alt="Website, mobile app, and admin dashboard product suite" loading="lazy" /><div><span>Web & Mobile</span><h3>Customer-facing products with operational dashboards.</h3></div></article>
-            <article class="image-story-card reveal"><img src="./a2-infoTech-assets/mockup-cloud-dashboard.png" alt="Cloud operations dashboard with monitoring charts" loading="lazy" /><div><span>Cloud & DevOps</span><h3>Infrastructure visibility before and after launch.</h3></div></article>
-            <article class="image-story-card reveal"><img src="./a2-infoTech-assets/mockup-automation-workflow.png" alt="AI automation workflow builder interface" loading="lazy" /><div><span>AI Automation</span><h3>Repeatable workflows instead of manual follow-ups.</h3></div></article>
+        </div>
+        <div class="rows">
+          <details open>
+            <summary><small>01</small>Custom software</summary>
+            <div class="mobilePhoto">
+              <img src="media/pair.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Replace scattered spreadsheets with a single system for sales,
+              inventory, approvals and reporting. We connect the tools you
+              already use through APIs.
+            </p>
+          </details>
+          <details>
+            <summary><small>02</small>Web development</summary>
+            <div class="mobilePhoto">
+              <img src="media/code.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Fast, responsive websites, customer portals and content management
+              systems with analytics and search built in.
+            </p>
+          </details>
+          <details>
+            <summary><small>03</small>Mobile apps</summary>
+            <div class="mobilePhoto">
+              <img src="media/mobile.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Give customers and field teams the tools they need on the go. We
+              build for iOS and Android with Flutter and React Native, through
+              to store release.
+            </p>
+          </details>
+          <details>
+            <summary><small>04</small>Cloud & DevOps</summary>
+            <div class="mobilePhoto">
+              <img src="media/cloud.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Move to Azure, AWS or Google Cloud with a plan for backups,
+              monitoring and repeatable deployments.
+            </p>
+          </details>
+          <details>
+            <summary><small>05</small>AI & automation</summary>
+            <div class="mobilePhoto">
+              <img src="media/systems.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Route enquiries, extract information from documents and sync your
+              CRM while keeping people in control of approvals.
+            </p>
+          </details>
+          <details>
+            <summary><small>06</small>E-commerce</summary>
+            <div class="mobilePhoto">
+              <img src="media/commerce.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Connect your Shopify or WooCommerce storefront to payments,
+              inventory and fulfilment so every order stays in sync.
+            </p>
+          </details>
+          <details>
+            <summary><small>07</small>Cybersecurity</summary>
+            <div class="mobilePhoto">
+              <img src="media/studio.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Review access, harden hosting and test recovery procedures before
+              an incident disrupts your business.
+            </p>
+          </details>
+          <details>
+            <summary><small>08</small>UI/UX design</summary>
+            <div class="mobilePhoto">
+              <img src="media/design.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Try the most important user journeys in an interactive prototype
+              before development. A shared design system keeps new screens
+              consistent.
+            </p>
+          </details>
+          <details>
+            <summary><small>09</small>Maintenance</summary>
+            <div class="mobilePhoto">
+              <img src="media/engineering.webp" loading="lazy" alt="" />
+            </div>
+            <p>
+              Keep your product running after launch with monthly updates,
+              performance checks, bug fixes and ongoing feature development.
+            </p>
+          </details>
+          <a class="btn" href="contact.html"
+            >Discuss a project
+            <svg
+              class="arrow"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="dark pad">
+        <div class="wrap">
+          <div class="label">Our process</div>
+          <h2>From idea to <em>launch.</em></h2>
+          <div class="steps">
+            <article>
+              <small>01 /</small>
+              <h3>Discover</h3>
+              <p>
+                We map the work your team does, where it slows down and what a
+                better result looks like.
+              </p>
+            </article>
+            <article>
+              <small>02 /</small>
+              <h3>Design</h3>
+              <p>
+                We turn key workflows into prototypes so your team can test the
+                experience early.
+              </p>
+            </article>
+            <article>
+              <small>03 /</small>
+              <h3>Develop</h3>
+              <p>
+                We build in milestones, review code and share working demos for
+                your feedback.
+              </p>
+            </article>
+            <article>
+              <small>04 /</small>
+              <h3>Launch</h3>
+              <p>
+                We deploy, verify and document the system, then stay on for
+                support and improvements.
+              </p>
+            </article>
           </div>
         </div>
       </section>
-      <section class="section"><div class="container"><div class="grid-3">
-        <article class="card reveal"><div class="icon-tile">⌁</div><h3>Web Development</h3><p>Corporate sites, landing pages, CMS websites, portals, and high-performance frontends.</p><ul class="list"><li>Responsive UI</li><li>SEO structure</li><li>Analytics setup</li></ul></article>
-        <article class="card reveal"><div class="icon-tile">▣</div><h3>Software Development</h3><p>Custom systems for sales, operations, finance, inventory, HR, and customer management.</p><ul class="list"><li>Admin dashboards</li><li>API integrations</li><li>Reports and roles</li></ul></article>
-        <article class="card reveal"><div class="icon-tile">◫</div><h3>Mobile App Development</h3><p>Cross-platform and native-feeling mobile apps for customers, teams, and field operations.</p><ul class="list"><li>Flutter apps</li><li>React Native apps</li><li>Store deployment</li></ul></article>
-        <article class="card reveal"><div class="icon-tile">🛒</div><h3>E-commerce</h3><p>Online stores with catalog management, checkout, payment, order tracking, and promotions.</p><ul class="list"><li>Shopify</li><li>WooCommerce</li><li>Custom commerce</li></ul></article>
-        <article class="card reveal"><div class="icon-tile">☁</div><h3>Cloud & DevOps</h3><p>Hosting, cloud migration, server optimization, CI/CD, containers, monitoring, and backups.</p><ul class="list"><li>AWS, Azure, GCP</li><li>Docker</li><li>Monitoring</li></ul></article>
-        <article class="card reveal"><div class="icon-tile">AI</div><h3>AI Automation</h3><p>AI assistants, workflow automation, document processing, chatbots, and productivity tools.</p><ul class="list"><li>Chat automation</li><li>Lead workflows</li><li>Data extraction</li></ul></article>
-        <article class="card reveal"><div class="icon-tile">◇</div><h3>Cybersecurity</h3><p>Security reviews, hardening, access control, backups, SSL, and secure deployment practices.</p><ul class="list"><li>Risk checks</li><li>Secure hosting</li><li>Policy support</li></ul></article>
-        <article class="card reveal"><div class="icon-tile">UX</div><h3>UI/UX Design</h3><p>Wireframes, design systems, prototypes, product flows, and conversion-focused interfaces.</p><ul class="list"><li>Figma design</li><li>Prototype</li><li>Design handoff</li></ul></article>
-        <article class="card reveal"><div class="icon-tile">↻</div><h3>Maintenance</h3><p>Monthly support for updates, fixes, monitoring, security, content changes, and improvements.</p><ul class="list"><li>Bug fixes</li><li>Performance</li><li>Feature updates</li></ul></article>
-      </div></div></section>
-      <section class="section section-alt"><div class="container"><div class="section-head center"><p class="eyebrow reveal">Engagement models</p><h2 class="reveal">Flexible ways to work together.</h2></div><div class="grid-3"><article class="card reveal"><h3>Fixed scope project</h3><p>Best for clear websites, apps, and platforms with defined deliverables.</p></article><article class="card reveal"><h3>Dedicated team</h3><p>Best for ongoing product development and long-term feature delivery.</p></article><article class="card reveal"><h3>Monthly support</h3><p>Best for maintenance, hosting support, monitoring, improvements, and updates.</p></article></div></div></section>
-      <section class="section cta-band"><div class="container cta-inner"><div><p class="eyebrow" style="color: var(--color-white)">Need a quote?</p><h2>Share your requirement with us.</h2><p>We will suggest the right service mix and implementation path.</p></div><a class="btn btn-primary" href="contact.html">Request Consultation</a></div></section>
     </main>
-    <footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="./a2-infoTech-assets/A2.png" alt="A2 Infotech" /></a><p>A2 Infotech Pvt Ltd builds practical, secure, and scalable digital solutions.</p></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Cloud & AI</a></li></ul></div><div><h4>Contact</h4><ul><li>PB-5, Block C, Top Floor, Mansorovar Complex, Shivaji Nagar, Bhopal, Madhya Pradesh 462016</li><li><a href="mailto:hr@a2infotech.in">hr@a2infotech.in</a></li><li><a href="tel:+917554271659">+(91) 755 4271659</a>, <a href="tel:+917554273659">4273659</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 A2 Infotech Pvt Ltd. All rights reserved.</span><span>Web, cloud, commerce, and automation delivery.</span></div></div></footer>
+    <footer class="dark">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Have a project <em>in mind?</em></h2>
+          <a class="btn" href="contact.html"
+            >Start a conversation
+            <svg
+              class="arrow"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <div class="bottom">
+          <div>
+            <a class="brand" href="index.html" aria-label="A2 Infotech home"
+              ><img src="media/mark.svg" alt="" />Infotech</a
+            >
+            <p>Software development<br />Bhopal, India</p>
+          </div>
+          <div>
+            <a href="index.html">Home</a>
+            <a href="services.html" aria-current="page">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div>
+            <address>
+              PB-5, Block C, Top Floor, Mansorovar Complex, Shivaji Nagar,
+              Bhopal, Madhya Pradesh 462016
+            </address>
+            <a href="mailto:hr@a2infotech.in">hr@a2infotech.in</a><br /><a
+              href="tel:+917554271659"
+              >+91 755 4271659</a
+            >, <a href="tel:+917554273659">4273659</a>
+          </div>
+        </div>
+        <div class="fine">
+          © 2026 A2 Infotech Pvt Ltd. All rights reserved.<a href="#"
+            >Back to top ↑</a
+          >
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
