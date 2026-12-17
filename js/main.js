@@ -62,12 +62,57 @@ if ("IntersectionObserver" in window) {
     }),
   );
   document
-    .querySelectorAll("article,.stats div,.scene h2,.cta,.rows")
+    .querySelectorAll("article,.stats div,.scene h2,.cta,.rows,.gallery,h2,.stack article,.toolGrid,.serviceList article")
     .forEach((el) => {
       el.classList.add("reveal");
       observer.observe(el);
     });
 }
+
+// Keep the original numbers in the HTML for accessibility and no-JS browsing.
+const counters = [...document.querySelectorAll(".stats b")];
+const runningCounters = new Map();
+function finishCounters() {
+  for (const [node, state] of runningCounters) {
+    cancelAnimationFrame(state.frame);
+    node.firstChild.nodeValue = state.original;
+  }
+  runningCounters.clear();
+}
+function countUp(node) {
+  const text = node.firstChild;
+  const original = text.nodeValue;
+  const target = Number(original.trim());
+  if (!Number.isFinite(target) || !motion.matches) return;
+  const state = { original, frame: 0 };
+  runningCounters.set(node, state);
+  text.nodeValue = "0";
+  let start;
+  function tick(timestamp) {
+    if (start === undefined) start = timestamp;
+    const progress = Math.min((timestamp - start) / 1600, 1);
+    text.nodeValue = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+    if (progress < 1) state.frame = requestAnimationFrame(tick);
+    else {
+      text.nodeValue = original;
+      runningCounters.delete(node);
+    }
+  }
+  state.frame = requestAnimationFrame(tick);
+}
+if ("IntersectionObserver" in window) {
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      countUp(entry.target);
+      counterObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.35 });
+  counters.forEach((counter) => counterObserver.observe(counter));
+}
+motion.addEventListener("change", () => {
+  if (!motion.matches) finishCounters();
+});
 
 const slides = document.querySelectorAll(".slide");
 let current = 0;
